@@ -1,0 +1,73 @@
+// Prisma Schema for Sales Database
+// This schema matches the existing PostgreSQL database structure
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Customer {
+  id        Int      @id @default(autoincrement())
+  name      String   @db.VarChar(255)
+  email     String   @unique @db.VarChar(255)
+  phone     String?  @db.VarChar(50)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(6)
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamp(6)
+  
+  orders    Order[]
+  
+  @@map("customers")
+  @@index([email], name: "idx_customers_email")
+}
+
+model Product {
+  id        Int      @id @default(autoincrement())
+  name      String   @db.VarChar(255)
+  category  String   @db.VarChar(100)
+  unitPrice Decimal  @map("unit_price") @db.Decimal(10, 2)
+  stock     Int      @default(0) // Added for inventory management
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(6)
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamp(6)
+  
+  orderItems OrderItem[]
+  
+  @@unique([name, category], name: "products_name_category_key")
+  @@map("products")
+  @@index([name], name: "idx_products_name")
+}
+
+model Order {
+  id          Int      @id @default(autoincrement())
+  customerId  Int      @map("customer_id")
+  orderDate   DateTime @map("order_date") @db.Date
+  totalAmount Decimal  @map("total_amount") @db.Decimal(10, 2)
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamp(6)
+  
+  customer    Customer   @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  orderItems  OrderItem[]
+  
+  @@map("orders")
+  @@index([customerId], name: "idx_orders_customer_id")
+  @@index([orderDate], name: "idx_orders_order_date")
+}
+
+model OrderItem {
+  id         Int      @id @default(autoincrement())
+  orderId    Int      @map("order_id")
+  productId  Int      @map("product_id")
+  quantity   Int
+  priceAtSale Decimal @map("price_at_sale") @db.Decimal(10, 2)
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamp(6)
+  
+  order   Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  
+  @@map("order_items")
+  @@index([orderId], name: "idx_order_items_order_id")
+  @@index([productId], name: "idx_order_items_product_id")
+}
+

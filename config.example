@@ -1,0 +1,14 @@
+# PostgreSQL Database Configuration
+DB_HOST=localhost
+DB_NAME=sales_db
+DB_USER=postgres
+DB_PASSWORD=postgres
+DB_PORT=5432
+
+# Database Connection String (for Prisma)
+DATABASE_URL="postgresql://postgres:postgres@localhost:5432/sales_db?schema=public"
+
+# Server Configuration
+PORT=3000
+NODE_ENV=development
+

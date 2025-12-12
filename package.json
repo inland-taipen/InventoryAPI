@@ -1,0 +1,35 @@
+{
+  "name": "inventory-api",
+  "version": "1.0.0",
+  "description": "High-Performance Inventory API with PostgreSQL and Express",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:studio": "prisma studio",
+    "test:performance": "node scripts/performance-test.js"
+  },
+  "keywords": [
+    "api",
+    "express",
+    "postgresql",
+    "prisma",
+    "inventory"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@prisma/client": "^5.7.1",
+    "express": "^4.18.2",
+    "dotenv": "^16.3.1",
+    "cors": "^2.8.5",
+    "pg": "^8.11.3"
+  },
+  "devDependencies": {
+    "prisma": "^5.7.1"
+  }
+}
+
